@@ -64,8 +64,8 @@ Stop the server with Ctrl+C.
 
 | Role | Email | Password |
 |---|---|---|
-| Customer | customer@shopsphere.test | DemoPass123! |
-| Admin | admin@shopsphere.test | AdminPass123! |
+| Customer | customer@shopsphere.example.com | DemoPass123! |
+| Admin | admin@shopsphere.example.com | AdminPass123! |
 
 The app returns a simplified demo bearer token. Password handling and token
 security are deliberately educational and are not suitable for production.

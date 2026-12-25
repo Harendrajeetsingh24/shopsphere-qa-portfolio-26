@@ -7,14 +7,14 @@ def test_health_endpoint(client):
 
 def test_customer_can_login(client):
     response = client.post("/api/auth/login", json={
-        "email": "customer@shopsphere.test", "password": "DemoPass123!"
+        "email": "customer@shopsphere.example.com", "password": "DemoPass123!"
     })
     assert response.status_code == 200
     assert response.json()["token_type"] == "bearer"
 
 def test_invalid_password_is_rejected(client):
     response = client.post("/api/auth/login", json={
-        "email": "customer@shopsphere.test", "password": "wrong-password"
+        "email": "customer@shopsphere.example.com", "password": "wrong-password"
     })
     assert response.status_code == 401
 
@@ -26,7 +26,7 @@ def test_register_new_customer(client):
     assert response.json()["email"] == "new@example.com"
 
 def test_duplicate_registration_returns_conflict(client):
-    payload = {"name": "Customer", "email": "customer@shopsphere.test", "password": "StrongPass123"}
+    payload = {"name": "Customer", "email": "customer@shopsphere.example.com", "password": "StrongPass123"}
     response = client.post("/api/auth/register", json=payload)
     assert response.status_code == 409
 

@@ -28,10 +28,10 @@ class LoginBody(BaseModel):
 
 class CartItemBody(BaseModel):
     product_id: int = Field(gt=0)
-    quantity: int = Field(gt=0, le=20)
+    quantity: int = Field(gt=0)
 
 class QuantityBody(BaseModel):
-    quantity: int = Field(gt=0, le=20)
+    quantity: int = Field(gt=0)
 
 class CheckoutBody(BaseModel):
     address: str = Field(min_length=10, max_length=250)

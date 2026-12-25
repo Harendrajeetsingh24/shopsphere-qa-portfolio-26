@@ -85,11 +85,11 @@ def init_db():
         if conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0:
             conn.execute(
                 "INSERT INTO users(name,email,password,role) VALUES (?,?,?,?)",
-                ("Demo Customer", "customer@shopsphere.test", "DemoPass123!", "customer"),
+                ("Demo Customer", "customer@shopsphere.example.com", "DemoPass123!", "customer"),
             )
             conn.execute(
                 "INSERT INTO users(name,email,password,role) VALUES (?,?,?,?)",
-                ("Demo Admin", "admin@shopsphere.test", "AdminPass123!", "admin"),
+                ("Demo Admin", "admin@shopsphere.example.com", "AdminPass123!", "admin"),
             )
         for row in conn.execute("SELECT id FROM users"):
             conn.execute("INSERT OR IGNORE INTO carts(user_id) VALUES (?)", (row["id"],))
@@ -103,8 +103,8 @@ def reset_db():
         conn.executemany(
             "INSERT INTO users(name,email,password,role) VALUES (?,?,?,?)",
             [
-                ("Demo Customer", "customer@shopsphere.test", "DemoPass123!", "customer"),
-                ("Demo Admin", "admin@shopsphere.test", "AdminPass123!", "admin"),
+                ("Demo Customer", "customer@shopsphere.example.com", "DemoPass123!", "customer"),
+                ("Demo Admin", "admin@shopsphere.example.com", "AdminPass123!", "admin"),
             ],
         )
         conn.executemany(

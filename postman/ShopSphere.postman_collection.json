@@ -12,11 +12,11 @@
     },
     {
       "key": "customerToken",
-      "value": "customer@shopsphere.test"
+      "value": "customer@shopsphere.example.com"
     },
     {
       "key": "adminToken",
-      "value": "admin@shopsphere.test"
+      "value": "admin@shopsphere.example.com"
     },
     {
       "key": "productId",
@@ -56,7 +56,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"email\":\"customer@shopsphere.test\",\"password\":\"DemoPass123!\"}",
+          "raw": "{\"email\":\"customer@shopsphere.example.com\",\"password\":\"DemoPass123!\"}",
           "options": {
             "raw": {
               "language": "json"

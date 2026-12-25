@@ -18,7 +18,7 @@ def client(tmp_path, monkeypatch):
 @pytest.fixture()
 def customer_token(client):
     response = client.post("/api/auth/login", json={
-        "email": "customer@shopsphere.test", "password": "DemoPass123!"
+        "email": "customer@shopsphere.example.com", "password": "DemoPass123!"
     })
     assert response.status_code == 200
     return response.json()["access_token"]
@@ -26,7 +26,7 @@ def customer_token(client):
 @pytest.fixture()
 def admin_token(client):
     response = client.post("/api/auth/login", json={
-        "email": "admin@shopsphere.test", "password": "AdminPass123!"
+        "email": "admin@shopsphere.example.com", "password": "AdminPass123!"
     })
     assert response.status_code == 200
     return response.json()["access_token"]
