@@ -1,42 +1,110 @@
 # ShopSphere – E-commerce QA Automation Portfolio
 
-A self-contained, local e-commerce API and QA portfolio project. It models common
-online-shopping workflows and demonstrates manual test design and API automation.
+A self-contained e-commerce API and QA automation portfolio project built using Python and FastAPI. It simulates common online-shopping workflows and demonstrates manual test design, API testing, and automated testing with pytest.
 
-> **Important portfolio note:** This is a self-built learning project and a simulated
-> application. It is not professional work experience, a real merchant, or a
-> production-ready commerce system. Understand and execute the tests before
-> describing them as your work.
+> **Portfolio note:** This is a self-built learning project using a simulated application. It is not professional work experience, a real merchant, or a production-ready commerce system. All project features and test results should be understood and verified before being presented as personal work.
 
-## Business workflows
+## Business Workflows
+
 - Customer registration and login
-- Product catalogue, search, category filter, price filter, and sorting
-- Shopping cart add, quantity update, remove, and total calculation
-- Checkout using simulated demo-card or cash-on-delivery methods
+- Product catalogue and product search
+- Category and price filtering
+- Product sorting
+- Shopping cart operations (add, update, remove)
+- Cart total calculation
+- Checkout with simulated payment methods
 - Order history and order details
-- Admin product creation and inventory updates
-- Stock validation and role-based access checks
+- Admin product creation
+- Inventory and stock management
+- Role-based access validation
 
-## Technology
-- Python
-- FastAPI
-- SQLite (local persistence; MySQL is a future learning extension)
-- pytest and FastAPI TestClient
-- Postman collection
-- GitHub Actions
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| FastAPI | Backend REST API |
+| SQLite | Local database |
+| pytest | Automated testing framework |
+| FastAPI TestClient | API endpoint testing |
+| Postman | Manual API testing |
+| Git and GitHub | Version control and project hosting |
+| GitHub Actions | Continuous integration |
+
+## Project Structure
+
+```text
+ShopSphere-QA/
+│
+├── app/
+│   ├── main.py
+│   └── database.py
+│
+├── tests/
+│   ├── conftest.py
+│   ├── test_admin.py
+│   ├── test_cart_checkout_orders.py
+│   ├── test_health_auth.py
+│   └── test_products.py
+│
+├── postman/
+│   └── ShopSphere.postman_collection.json
+│
+├── docs/
+│   ├── business_workflows.md
+│   ├── test_plan.md
+│   ├── manual_test_cases.md
+│   ├── bug_report_template.md
+│   ├── test_strategy.md
+│   └── learning_roadmap.md
+│
+├── sql/
+│
+├── .github/
+│   └── workflows/
+│
+├── reports/
+│
+├── requirements.txt
+└── README.md
+```
 
 ## Requirements
-- Python 3.10+
-- Windows, macOS, or Linux
+
+- Python 3.10 or newer
 - pip
+- Git
+- Postman (for manual API testing)
 
-## Windows setup (PowerShell)
+## Installation and Setup (Windows PowerShell)
 
-Open PowerShell in the extracted `ShopSphere-QA` directory:
+Clone the repository:
+
+```powershell
+git clone https://github.com/Harendrajeetsingh24/shopsphere-qa-portfolio-26.git
+```
+
+Navigate into the project:
+
+```powershell
+cd shopsphere-qa-portfolio-26
+```
+
+Create a virtual environment:
 
 ```powershell
 py -m venv .venv
+```
+
+Activate it:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
@@ -48,86 +116,141 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-## Run the application
+## Run the Application
+
+Start the FastAPI application:
 
 ```powershell
 uvicorn app.main:app --reload
 ```
 
-Open:
+Open these endpoints in your browser:
+
 - API documentation: http://127.0.0.1:8000/docs
 - Health check: http://127.0.0.1:8000/health
 
-Stop the server with Ctrl+C.
+Stop the server using `Ctrl + C`.
 
-## Demo accounts (local practice only)
+## Demo Accounts
+
+For local practice only:
 
 | Role | Email | Password |
 |---|---|---|
 | Customer | customer@shopsphere.example.com | DemoPass123! |
 | Admin | admin@shopsphere.example.com | AdminPass123! |
 
-The app returns a simplified demo bearer token. Password handling and token
-security are deliberately educational and are not suitable for production.
+The application uses simplified demo authentication. Password handling and bearer-token security are educational and are not suitable for production.
 
-## Run automated tests
+## Automated API Testing
 
-The tests use isolated temporary SQLite databases:
+The project includes pytest test cases covering:
+
+- Authentication and registration
+- Product catalogue and search
+- Product filtering and sorting
+- Cart operations
+- Cart quantity and stock validation
+- Checkout and order creation
+- Customer order access
+- Admin permissions
+- Inventory management
+
+Run the complete test suite:
 
 ```powershell
-pytest
+python -m pytest -v
 ```
 
-Create an HTML report:
+## Verified Test Results
+
+Latest verified local execution:
+
+| Result | Count |
+|---|---:|
+| Passed | 31 |
+| Failed | 0 |
+| Skipped | 0 |
+| Errors | 0 |
+| Warnings | 3 |
+
+**Execution time:** 1.57 seconds
+
+**Environment:**
+- Python 3.12.10
+- pytest 8.3.5
+- pytest-html 4.1.1
+- Windows 11
+
+All 31 automated tests passed successfully.
+
+The three warnings are deprecation warnings related to the current FastAPI/Starlette test setup. They are not test failures.
+
+### Generate an HTML Test Report
+
+Install dependencies from `requirements.txt`, then run:
 
 ```powershell
 New-Item -ItemType Directory -Force reports
-pytest --html=reports/report.html --self-contained-html
+python -m pytest --html=reports/report.html --self-contained-html
+```
+
+Open the generated report:
+
+```powershell
 Start-Process .\reports\report.html
 ```
 
-## Import Postman collection
+The HTML report is generated locally and is not required to be committed to GitHub.
 
-1. Start the application using the uvicorn command above.
+## Manual API Testing with Postman
+
+1. Start the application.
 2. Open Postman.
 3. Select Import.
-4. Choose `postman/ShopSphere.postman_collection.json`.
-5. Run the customer login request first, then try catalogue, cart, and checkout.
+4. Import `postman/ShopSphere.postman_collection.json`.
+5. Run the customer login request first.
+6. Test product catalogue, cart, and checkout endpoints.
 
 The collection uses a local base URL and demo credentials only.
 
-## Repository guide
-- `app/` – application under test and SQLite persistence
-- `tests/` – automated API tests
-- `postman/` – importable API collection
-- `docs/` – business workflows, test plan, test cases, strategy, learning roadmap
-- `sql/` – relational schema learning reference
-- `.github/workflows/` – basic CI test workflow
+## Known Limitations
 
-## Suggested GitHub repository description
+This project is designed for learning and portfolio demonstration, not production use.
 
-`Industry-domain e-commerce QA project featuring a FastAPI demo store, Python/pytest API automation, manual test cases, Postman collection, and CI.`
-
-## Known limitations
-This is a training application, not production commerce software:
 - Demo passwords are stored as plain text.
 - Demo bearer tokens are not secure or expiring.
-- Payment is simulated; no gateway or real card data is used.
+- Payments are simulated; no real payment gateway is integrated.
 - No shipping, tax, coupons, refunds, or email notifications.
-- SQLite is used for easy local setup; MySQL is a planned extension.
-- No browser UI is included yet; Playwright UI automation is a later learning stage.
-- Advanced concurrency, security, and performance testing are not implemented.
+- SQLite is used for local setup; MySQL is a planned extension.
+- No browser-based frontend is included.
+- Playwright browser automation is a future learning stage.
+- Advanced performance, concurrency, and security testing are not implemented.
 
-## Before publishing to GitHub
-1. Install dependencies and run the application.
-2. Open `/docs` and explore the endpoints.
-3. Run `pytest` and inspect any failures.
-4. Import and try the Postman collection.
-5. Read the test plan and manual cases.
-6. Never add real passwords, API keys, personal data, or payment information.
-7. Keep your README accurate about what you have personally run and understood.
+## Future Improvements
 
-## Progressive learning plan
-Start with `docs/learning_roadmap.md`. The goal is to understand the project in
-stages, add genuine test evidence, and extend it as you learn SQL, Requests,
-Playwright, and CI.
+- Add Playwright browser automation.
+- Extend API tests using Python Requests.
+- Add MySQL database integration.
+- Improve authentication and security.
+- Add negative and edge-case scenarios.
+- Expand CI testing with GitHub Actions.
+- Add additional test reports and execution evidence.
+
+## Learning Roadmap
+
+Start with `docs/learning_roadmap.md` and progress through the project in stages.
+
+The objective is to understand the application, learn API testing, strengthen Python and pytest skills, and gradually extend automation capabilities.
+
+## Author
+
+**Harendrajeet Singh**
+
+GitHub: https://github.com/Harendrajeetsingh24
+
+Repository: https://github.com/Harendrajeetsingh24/shopsphere-qa-portfolio-26
+
+---
+
+*This project is an independent QA learning and portfolio project.*
